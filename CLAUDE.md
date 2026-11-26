@@ -33,6 +33,11 @@ cestina20/
 │   ├── index.html
 │   └── assets/
 │       └── martin-kavka.jpg # bio foto (800×533, optimalizováno z 15MB originálu)
+├── report/                  # Report Jak mluví Česko – landing page (GENEROVANÁ z privátního repa, Jekyll-excluded)
+│   ├── index.html           # needitovat ručně, viz sekce Product: Report Jak mluví Česko
+│   ├── robots.txt
+│   ├── sitemap.xml
+│   └── assets/              # obálka ukázkového vydání, bio foto, OG obrázek (1200×630)
 ├── prihlaseni-newsletter/   # Newsletter signup widget (Jekyll-excluded, čeká na programátora)
 │   ├── index.html           # demo + zdroj embed snippetu pro WordPress (snippet má logo inline jako base64 data URI = samonosný)
 │   └── assets/
@@ -222,6 +227,20 @@ Ceny jsou **bez DPH**; u každé hodnoty v tabulce i v kalkulačce je menším �
 ### Co se na stránce záměrně nedělá
 
 - **Money-back guarantee**, **fake scarcity** („zbývají 3 termíny") i **pravidelné follow-up e-maily** – Martin to nechce, učitelé mají na marketingový BS detektor.
+
+## Product: Report Jak mluví Česko (`/report`)
+
+Landing page placeného reportu o nových slovech, slangu a trendech v češtině (kvartální a měsíční vydání, píše Martin). Poběží na **`report.cestina20.cz`** (Apache hosting mimo GitHub Pages, nahrává Martin ručně jako přednášky), proto je v `_config.yml` exclude listu. Krátká doména `jakmluvicesko.cz` na subdoménu jen přesměrovává (301). Page-specific CSS prefix: `jmc-`.
+
+**Stránku tady ručně neupravuj – je generovaná.** Předloha žije v privátním repu `cestina20-interni` (`report/vzor/podstranka.html`) a stránka se z ní vyrábí příkazem `python3 nastroje/podstranka_web.py`, spuštěným ve složce `report/` privátního repa. Nástroj přepíše `report/index.html`, `robots.txt`, `sitemap.xml` a obrázky v `report/assets/` v tomhle repu, takže ruční zásah by další běh smazal. Úpravy textu, vzhledu i ceníku se dělají v předloze; zadání, rozhodnutí a otevřené body jsou tamtéž v `report/BRIEF.md`. Důvod oddělení: předloha nese interní poznámky a schované bloky, které do veřejného zdrojáku nepatří (nástroj z výstupu odstraňuje všechny HTML komentáře a `noindex`).
+
+- **Kontaktní e-mail je `jsem@martinkavka.cz`** – report prodává Martin osobně, stejně jako přednášky.
+- **Názvosloví:** stránka se jmenuje „Report Jak mluví Česko“; ve veřejných textech „ukázkové vydání“, ne „číslo 0“.
+- **Formulář na ukázkové vydání** zatím po odeslání otevře předvyplněný e-mail (skript na konci stránky); cílový stav je embed formuláře z Kitu.
+- **Objednávka tarifů** jde předvyplněným `mailto:` jako u přednášek, žádný košík ani platební brána.
+- **Výpis vydání (`#archiv`)** je jediné místo, které se mění s každým kvartálním vydáním.
+- **Hlavička** kopíruje navigaci živého webu (menu „Více“). Když se menu ve WordPressu změní, upraví se v předloze a stránka se vygeneruje znovu.
+- Na nasazení se nahrává **jen složka `report/`**, nic dalšího z repa.
 
 ## Tool: Newsletter signup widget (`/prihlaseni-newsletter`)
 

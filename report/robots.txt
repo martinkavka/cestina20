@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://report.cestina20.cz/sitemap.xml
