@@ -511,7 +511,32 @@
             .pred-hero { padding: 40px 15px 36px; }
             body { padding-bottom: 70px; }
         }
+    
+        /* ===== Společné měřítko písma podstránek Čeština 2.0 (29. 11. 2026) =====
+           Stejné na reportu, kvízu i přednáškách: hlavní nadpis 44 px, nadpis sekce 28 px, podnadpis 20 px, text 16 px. */
+        .pred-hero__title { font-size: 2.75rem; }
+        #content h2 { font-size: 1.75rem; }
+        #content h3 { font-size: 1.25rem; }
+        /* běžný text jako v reportu: 16 px, řádkování 1,5; podtitul v úvodu 20 px; otázky 17 px */
+        #content p, #content li, #content dd, #content td { line-height: 1.5; }
+        .pred-hero__subtitle { font-size: 1.25rem; line-height: 1.4; }
+        .pred-faq__q { font-size: 1.0625rem; }
+        @media (max-width: 600px) {
+            .pred-hero__title { font-size: 2rem; }
+            #content h2 { font-size: 1.5rem; }
+        }
     </style>
+    <!-- Písmo Myriad z Adobe Fonts, stejný kit jako živý web a kvíz (29. 11. 2026) -->
+<script>
+  (function (d) {
+    var config = { kitId: 'wla4qad', scriptTimeout: 3000, async: true },
+      h = d.documentElement, t = setTimeout(function () { h.className = h.className.replace(/\bwf-loading\b/g, "") + " wf-inactive"; }, config.scriptTimeout),
+      tk = d.createElement("script"), f = false, s = d.getElementsByTagName("script")[0], a;
+    h.className += " wf-loading"; tk.src = 'https://use.typekit.net/' + config.kitId + '.js'; tk.async = true;
+    tk.onload = tk.onreadystatechange = function () { a = this.readyState; if (f || a && a != "complete" && a != "loaded") return; f = true; clearTimeout(t); try { Typekit.load(config) } catch (e) {} };
+    s.parentNode.insertBefore(tk, s)
+  })(document);
+</script>
 </head>
 <body class="archive paged page-template-default page page-id-2 wp-custom-logo wp-embed-responsive js no-js-active">
 

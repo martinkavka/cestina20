@@ -677,6 +677,20 @@
             .plk-table { min-width: 480px; }
             .plk-table th, .plk-table td { padding: 8px 9px; font-size: 0.88em; }
         }
+    
+        /* ===== Společné měřítko písma podstránek Čeština 2.0 (29. 11. 2026) =====
+           Stejné na reportu, kvízu i přednáškách: hlavní nadpis 44 px, nadpis sekce 28 px, podnadpis 20 px, text 16 px. */
+        .plk-hero__title { font-size: 2.75rem; }
+        #content h2 { font-size: 1.75rem; }
+        #content h3 { font-size: 1.25rem; }
+        /* běžný text jako v reportu: 16 px, řádkování 1,5; podtitul v úvodu 20 px; otázky 17 px */
+        #content p, #content li, #content dd, #content td { line-height: 1.5; }
+        .plk-hero__subtitle { font-size: 1.25rem; line-height: 1.4; }
+        .plk-faq dt { font-size: 1.0625rem; }
+        @media (max-width: 600px) {
+            .plk-hero__title { font-size: 2rem; }
+            #content h2 { font-size: 1.5rem; }
+        }
     </style>
 </head>
 <body class="page wp-theme-cestina20">
@@ -1248,9 +1262,9 @@ var ef_string = {"ajax_url":"https:\/\/cestina20.cz\/wp-admin\/admin-ajax.php","
             attributionControl: true
         });
 
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',
-            subdomains: 'abcd',
+        // Podklad Esri bez klíče (29. 11. 2026): CARTO začalo chtít API klíč a místo mapy ukazovalo „API KEY REQUIRED“.
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Podklad &copy; <a href="https://www.esri.com/">Esri</a>',
             maxZoom: 19
         }).addTo(map);
 
