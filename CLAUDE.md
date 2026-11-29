@@ -236,7 +236,7 @@ Landing page placeného reportu o nových slovech, slangu a trendech v češtin�
 
 - **Kontaktní e-mail je `jsem@martinkavka.cz`** – report prodává Martin osobně, stejně jako přednášky.
 - **Názvosloví:** stránka se jmenuje „Report Jak mluví Česko“; ve veřejných textech „ukázkové vydání“, ne „číslo 0“.
-- **Formulář na ukázkové vydání** zatím po odeslání otevře předvyplněný e-mail (skript na konci stránky); cílový stav je embed formuláře z Kitu.
+- **Ukázkové vydání se žádá e-mailem:** formulář (jméno, e-mail, obor, souhlas) nic neukládá, po odeslání otevře e-mail s vyplněnými údaji na `jsem@martinkavka.cz`; pod tlačítkem je adresa viditelně. Žádný formulář ani Kit (Martin 29. 11. 2026: na start co nejjednodušší); vydání posílá Martin ručně.
 - **Objednávka tarifů** jde předvyplněným `mailto:` jako u přednášek, žádný košík ani platební brána.
 - **Výpis vydání (`#archiv`)** je jediné místo, které se mění s každým kvartálním vydáním.
 - **Hlavička** kopíruje navigaci živého webu (menu „Více“). Když se menu ve WordPressu změní, upraví se v předloze a stránka se vygeneruje znovu.

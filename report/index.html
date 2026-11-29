@@ -181,13 +181,13 @@ body { background: var(--jmc-paper); color: var(--jmc-ink); }
 
 /* Hero */
 .jmc-hero { padding-block: 72px 64px; }
-.jmc-hero__grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.jmc-hero__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; align-items: center; }
 .jmc-hero__copy { display: grid; gap: 22px; }
 .jmc .jmc-hero h1 { display: grid; gap: 10px; }
 .jmc-hero__name { font-size: clamp(2.8rem, 6.2vw, 4.4rem); font-weight: 700; line-height: 1.02; letter-spacing: -.01em; }
-.jmc-hero__desc { font-size: 1rem; font-weight: 600; line-height: 1.35; color: var(--jmc-green); letter-spacing: 0; }
+.jmc-hero__desc { text-wrap: wrap; font-size: 1.05rem; font-weight: 600; line-height: 1.35; color: var(--jmc-muted); letter-spacing: 0; }
 .jmc-hero__sub { font-size: clamp(1.3rem, 2.3vw, 1.6rem); font-weight: 600; line-height: 1.3; color: var(--jmc-navy); }
-.jmc-hero__text { font-size: 1.1rem; max-width: 54ch; }
+.jmc-hero__text { font-size: 1.1rem; max-width: 52ch; }
 .jmc-hero__text mark { background: var(--jmc-yellow); color: var(--jmc-navy-deep); padding: 1px 5px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .jmc-cta { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; }
 .jmc-cta .button { margin: 0; padding: 14px 22px; }
@@ -195,10 +195,15 @@ body { background: var(--jmc-paper); color: var(--jmc-ink); }
 .jmc-link:hover { color: var(--jmc-navy); border-color: var(--jmc-navy); }
 .jmc-section--navy .jmc-link { color: #fff; border-bottom-color: rgba(255,255,255,.45); }
 .jmc-section--navy .jmc-link:hover { color: #fff; border-color: #fff; }
-.jmc-hero__meta { font-size: .95rem; color: var(--jmc-muted); max-width: 54ch; }
+.jmc-hero__meta { font-size: 1.1rem; color: var(--jmc-muted); max-width: 52ch; }
 
-.jmc-cover-img { display: block; justify-self: center; width: min(330px, 84%); height: auto; border-radius: 2px; box-shadow: 0 30px 60px rgba(20,28,70,.28), 0 2px 6px rgba(0,0,0,.18); transform: rotate(-2deg); }
-@media (prefers-reduced-motion: no-preference) { .jmc-cover-img { transition: transform .4s ease; } .jmc-cover-img:hover { transform: rotate(0deg) translateY(-4px); } }
+.jmc-cover { display: block; justify-self: center; width: min(400px, 100%); border-radius: 3px; box-shadow: 0 24px 50px rgba(20,28,70,.26), 0 2px 6px rgba(0,0,0,.16); }
+.jmc-cover img { display: block; width: 100%; height: auto; border-radius: 3px; }
+.jmc-cover:focus-visible { outline: 3px solid var(--jmc-yellow); outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .jmc-cover { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
+  .jmc-cover:hover, .jmc-cover:focus-visible { transform: scale(1.045) translateY(-6px); box-shadow: 0 44px 80px rgba(20,28,70,.34), 0 4px 10px rgba(0,0,0,.18); }
+}
 
 /* Semafor – tipovačka */
 .jmc-legend { display: grid; gap: 10px; background: var(--jmc-plate); padding: 22px 26px 24px; max-width: 700px; box-sizing: border-box; }
@@ -250,8 +255,8 @@ body { background: var(--jmc-paper); color: var(--jmc-ink); }
 .jmc-field label span { font-weight: 400; color: var(--jmc-muted); }
 .jmc .jmc-field input[type="text"], .jmc .jmc-field input[type="email"], .jmc .jmc-field select { font-family: var(--jmc-font); font-size: 1rem; height: 46px; padding: 0 12px; border: 1px solid #b9bfd3; border-radius: 3px; background: #fff; color: var(--jmc-ink); width: 100%; box-sizing: border-box; line-height: 1.2; }
 .jmc .jmc-field input:focus, .jmc .jmc-field select:focus { outline: 2px solid var(--jmc-navy); outline-offset: 1px; }
-.jmc .jmc-check { display: block; position: relative; padding-left: 28px; font-size: .9rem; font-weight: 400; line-height: 1.45; color: var(--jmc-muted); margin: 0; }
-.jmc .jmc-check input[type=checkbox] { position: absolute; left: 0; top: 4px; margin: 0; }
+.jmc .jmc-check { display: block; position: relative; padding-left: 28px; font-size: .95rem; font-weight: 400; line-height: 1.45; color: var(--jmc-ink); margin: 0; cursor: pointer; }
+.jmc .jmc-check input[type=checkbox] { position: absolute; left: 0; top: 2px; width: 18px; height: 18px; margin: 0; accent-color: var(--jmc-green); cursor: pointer; }
 .jmc .jmc-form .button { width: 100%; box-sizing: border-box; padding: 15px 18px; margin: 0; }
 .jmc-form__fine { font-size: .85rem; color: var(--jmc-muted); }
 
@@ -263,24 +268,28 @@ body { background: var(--jmc-paper); color: var(--jmc-ink); }
 .jmc-komu__who { font-size: .92rem; color: #c9d1ee; }
 .jmc-komu__body { padding: 26px 30px 28px; display: grid; gap: 20px; align-content: start; flex: 1; }
 .jmc-komu__quote { font-size: 1.22rem; font-weight: 600; font-style: italic; line-height: 1.35; color: var(--jmc-navy); padding-left: 16px; border-left: 4px solid var(--jmc-yellow); }
-.jmc-komu__label { font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--jmc-muted); margin-bottom: 8px !important; }
 .jmc-komu__card .jmc-list { font-size: .99rem; }
-.jmc-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.jmc-chips span { font-size: .85rem; font-weight: 600; line-height: 1.2; color: var(--jmc-navy); background: var(--jmc-plate); border-radius: 999px; padding: 6px 12px; }
-.jmc-komu__foot { margin-top: auto; padding: 0 30px 28px; }
 .jmc-note { margin-top: 36px !important; max-width: 75ch; }
 .jmc-note + .jmc-note { margin-top: 14px !important; }
 
-/* Výpis vydání */
-.jmc-archiv { display: grid; gap: 0; border-top: 1px solid var(--jmc-navy); }
-.jmc-vydani { display: grid; grid-template-columns: 170px minmax(0, 1fr) auto; gap: 8px 32px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--jmc-line); }
-.jmc-vydani__kdy { font-size: .92rem; color: var(--jmc-muted); }
-.jmc-vydani__kdy b { display: block; font-size: 1.15rem; color: var(--jmc-navy); }
-.jmc-vydani__co { display: grid; gap: 4px; }
-.jmc-vydani__co p:last-child { font-size: .97rem; }
-.jmc-vydani--chysta .jmc-vydani__co, .jmc-vydani--chysta .jmc-vydani__kdy b { color: var(--jmc-muted); }
-.jmc-vydani .button { margin: 0; white-space: nowrap; }
-.jmc-vydani__cena { font-size: .85rem; color: var(--jmc-muted); text-align: center; margin-top: 6px !important; }
+/* Výpis vydání (varianta C): nejnovější velké, starší jako police obálek */
+.jmc-arch__hlavni { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 36px; align-items: center; background: var(--jmc-plate); padding: 28px; }
+.jmc-arch__hlavni img, .jmc-arch__kus img { display: block; width: 100%; height: auto; border-radius: 2px; box-shadow: 0 10px 24px rgba(20,28,70,.22); }
+.jmc-arch__text { display: grid; gap: 8px; }
+.jmc-arch__stitek { font-size: .74rem !important; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--jmc-green); }
+.jmc .jmc-arch__text h3 { font-size: 1.5rem; }
+.jmc-arch__text h3 span { font-size: 1rem; font-weight: 400; color: var(--jmc-muted); }
+.jmc-arch__slovo { font-weight: 700; }
+.jmc-arch__cta { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 8px; }
+.jmc-arch__cta .button { margin: 0; }
+.jmc-arch__cena { font-size: .9rem; color: var(--jmc-muted); }
+.jmc-arch__dalsi { font-size: .92rem; color: var(--jmc-muted); margin-top: 4px !important; }
+.jmc-arch__nadpis { font-weight: 700; color: var(--jmc-navy); margin: 32px 0 14px !important; }
+.jmc-arch__police { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px; }
+.jmc-arch__kus { display: grid; gap: 8px; align-content: start; font-size: .88rem; }
+.jmc-arch__kus p { line-height: 1.35; color: var(--jmc-muted); }
+.jmc-arch__kus b { color: var(--jmc-ink); }
+.jmc .jmc-arch__kus .button { margin: 0; padding: 7px 8px; font-size: .78rem; text-align: center; }
 
 /* Formáty a podoby */
 .jmc-kvartal { background: var(--jmc-navy); color: #fff; border-top: 4px solid var(--jmc-yellow); padding: 30px 34px 34px; display: grid; gap: 10px; margin-bottom: 52px; }
@@ -296,7 +305,7 @@ body { background: var(--jmc-paper); color: var(--jmc-ink); }
 
 /* Autor a zdroje */
 .jmc-autor { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 40px; align-items: start; margin-bottom: 56px; }
-.jmc-autor img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 30%; border-radius: 2px; }
+.jmc-autor img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 71% 30%; border-radius: 2px; }
 .jmc-data { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
 .jmc-data__tile { display: grid; gap: 8px; align-content: start; padding-top: 18px; border-top: 1px solid var(--jmc-navy); }
 .jmc-data__num { font-size: 2.6rem; font-weight: 700; color: var(--jmc-navy); line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -331,6 +340,9 @@ body { background: var(--jmc-paper); color: var(--jmc-ink); }
 .jmc-sluzba { display: grid; gap: 10px; align-content: start; padding-top: 18px; border-top: 1px solid var(--jmc-navy); }
 .jmc-sluzba a { color: var(--jmc-navy); font-weight: 600; }
 
+.jmc-zadost__adresa { font-size: .92rem; }
+.jmc-zadost__adresa a { color: var(--jmc-navy); font-weight: 700; }
+
 /* FAQ */
 .jmc-faq { border-top: 1px solid rgba(34,50,118,.25); max-width: 780px; }
 .jmc-faq details { border-bottom: 1px solid rgba(34,50,118,.25); }
@@ -353,6 +365,39 @@ body { background: var(--jmc-paper); color: var(--jmc-ink); }
 .footer { margin-top: 0; }
 .footer .footer__inner { border-top: 0; margin-top: 0; padding: 18px 0; }
 
+/* ===== Úpravy art directora (29. 11. 2026): klidnější úvod, pruh s autoritou, méně navy ploch, povýšené předplatné ===== */
+/* nadpisy sekcí blíž měřítku zbytku webu */
+.jmc h2 { font-size: clamp(1.7rem, 2.8vw, 2.2rem); }
+.jmc-section { padding-block: 72px; }
+/* úvod: název na jeden řádek, tlačítko a odkaz v jedné řadě, obálka o kus menší */
+.jmc-hero { padding-block: 64px 56px; }
+.jmc-hero__grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.jmc-hero__name { font-size: clamp(2.6rem, 5vw, 3.7rem); white-space: nowrap; }
+.jmc-cover { width: min(350px, 100%); }
+/* pruh s autoritou hned pod úvodem */
+.jmc-proof { border-block: 1px solid var(--jmc-line); background: #fff; }
+.jmc-proof__grid { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 8px 28px; padding-block: 16px; font-size: .95rem; color: var(--jmc-navy); font-weight: 600; }
+.jmc-proof__grid span { position: relative; padding-left: 17px; white-space: nowrap; }
+.jmc-proof__grid span::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: var(--jmc-yellow); }
+/* karty publika: bílé, navy jen v nadpisu – navy si šetříme na kvartál, ukázku, předplatné a závěr */
+.jmc-komu__head { background: #fff; border-top: 4px solid var(--jmc-yellow); padding: 26px 30px 0; }
+.jmc .jmc-komu__head h3 { color: var(--jmc-navy); }
+.jmc-komu__who { color: var(--jmc-muted); }
+.jmc-komu__body { padding-top: 16px; gap: 16px; }
+.jmc-komu__quote { font-size: 1.08rem; border-left-width: 3px; }
+/* kvartální vydání: světlý rámeček místo dalšího navy bloku */
+.jmc-kvartal { background: #fff; color: var(--jmc-ink); border-top: 0; border-left: 5px solid var(--jmc-yellow); }
+.jmc .jmc-kvartal h3 { color: var(--jmc-navy); }
+.jmc-kvartal__meta { color: var(--jmc-green) !important; }
+/* ceník: předplatné povýšené nad ostatní, servis drobněji */
+@media (min-width: 861px) { .jmc-plan--top { margin-block: -18px; box-shadow: 0 26px 54px rgba(20,28,70,.3); padding-top: 48px; } }
+.jmc-plan__list { font-size: .93rem; }
+/* jeden styl odkazů v textu */
+.jmc p a:not(.button):not(.jmc-link), .jmc-sluzba a { color: var(--jmc-navy); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+/* časté otázky s kontaktem vedle */
+.jmc-faq-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 56px; align-items: start; }
+.jmc-faq-aside { background: var(--jmc-plate); padding: 22px 24px; display: grid; gap: 8px; }
+
 /* Lepivé CTA na mobilu */
 .jmc-sticky { display: none; }
 
@@ -361,9 +406,10 @@ body { background: var(--jmc-paper); color: var(--jmc-ink); }
   .jmc-section__head { margin-bottom: 32px; }
   .jmc-hero { padding-block: 40px 44px; }
   .jmc-hero__grid, .jmc-form-wrap { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  .jmc-cover-img { order: -1; width: min(210px, 58%); transform: none; }
   .jmc-komu, .jmc-sluzby, .jmc-cenik__after, .jmc-rubriky { grid-template-columns: minmax(0, 1fr); }
-  .jmc-vydani { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .jmc-arch__hlavni { grid-template-columns: minmax(0, 1fr); padding: 22px; }
+  .jmc-arch__hlavni img { width: min(200px, 60%); }
+  .jmc-arch__police { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
   .jmc-sem, .jmc-barvy, .jmc-podoby, .jmc-data, .jmc-cenik { grid-template-columns: minmax(0, 1fr); }
   .jmc-cenik { gap: 34px; }
   .jmc-rubriky { gap: 22px; }
@@ -373,10 +419,18 @@ body { background: var(--jmc-paper); color: var(--jmc-ink); }
   .jmc-sticky.is-visible { transform: translateY(0); }
   .jmc-sticky .button { display: block; width: 100%; box-sizing: border-box; padding: 13px; margin: 0; }
 }
+@media (max-width: 860px) {
+  /* úvod na mobilu: nejdřív text a tlačítko přes celou šířku, obálka až pod nimi */
+  .jmc-hero__grid { gap: 32px; }
+  .jmc-hero__name { white-space: normal; font-size: clamp(2.3rem, 9vw, 3rem); }
+  .jmc .jmc-cover { order: 2; width: min(260px, 70%); justify-self: center; }
+  .jmc-proof__grid { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .jmc-proof__grid span { white-space: normal; }
+  .jmc-faq-wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
 @media (max-width: 520px) {
   .jmc-komu__head, .jmc-komu__body, .jmc-kvartal, .jmc-mesicnik, .jmc-form, .jmc-neni { padding-inline: 22px; }
-  .jmc-komu__foot { padding-inline: 22px; }
-}
+  }
 @media (prefers-reduced-motion: reduce) {
   .jmc-sticky { transition: none; }
 }
@@ -600,17 +654,22 @@ body { background: var(--jmc-paper); color: var(--jmc-ink); }
           <span class="jmc-hero__desc">Report Češtiny 2.0&nbsp;o&nbsp;nových slovech, slangu a&nbsp;trendech v&nbsp;češtině</span>
         </h1>
         <p class="jmc-hero__sub">Co Češi právě říkají, hledají a&nbsp;vymýšlejí. A&nbsp;co z&nbsp;toho unese váš text.</p>
-        <p class="jmc-hero__text">V&nbsp;každém vydání najdete, která slova se právě rodí, která si lidé hledají a&nbsp;která už dohrála. A&nbsp;k&nbsp;tomu jasné doporučení, <mark>co z&nbsp;toho jde použít v&nbsp;komunikaci</mark> a&nbsp;co je ještě – nebo už – trapné.</p>
+        <p class="jmc-hero__text">V&nbsp;každém vydání najdete, která slova se právě rodí, která si lidé hledají a&nbsp;která už dohrála. A&nbsp;k&nbsp;tomu jasné doporučení, co z&nbsp;toho jde použít v&nbsp;komunikaci a&nbsp;co je ještě – nebo už – trapné.</p>
         <div class="jmc-cta">
-          <a class="button" href="#ukazka" data-jmc-event="cta_ukazka_hero">Poslat ukázkové vydání zdarma</a>
+          <a class="button" href="#ukazka" data-jmc-event="cta_ukazka_hero">Ukázkové vydání zdarma</a>
           <a class="jmc-link" href="#cenik">Ceník a&nbsp;předplatné</a>
         </div>
-        <p class="jmc-hero__meta">Ukázkové vydání je plné kvartální číslo, ne výtah. Píše ho Martin Kavka, zakladatel slovníku Čeština 2.0.</p>
       </div>
-      <img class="jmc-cover-img" src="assets/obalka-ukazkove-vydani.jpg" width="720" height="1019" alt="Obálka ukázkového vydání reportu Jak mluví Česko">
+      <a class="jmc-cover" href="#ukazka" data-jmc-event="cta_ukazka_obalka" aria-label="Poslat ukázkové vydání zdarma"><img src="assets/obalka-ukazkove-vydani.jpg" width="720" height="1019" alt="Obálka ukázkového vydání reportu Jak mluví Česko"></a>
     </div>
   </div>
 </section>
+
+<div class="jmc-proof"><div class="container"><div class="jmc-proof__grid">
+  <span>Píše Martin Kavka, zakladatel Češtiny 2.0</span>
+  <span>Spoluautor knihy <i>Hacknutá čeština</i></span>
+  <span>O&nbsp;češtině mluví v&nbsp;televizi, rozhlase i&nbsp;v&nbsp;tisku</span>
+</div></div></div>
 
 <section class="jmc-section jmc-section--plate" id="komu">
   <div class="container">
@@ -626,19 +685,12 @@ body { background: var(--jmc-paper); color: var(--jmc-ink); }
         </div>
         <div class="jmc-komu__body">
           <p class="jmc-komu__quote">„Klient chce znít jako gen Z. A&nbsp;my mu máme vysvětlit, proč to není dobrý nápad.“</p>
-          <div>
-            <p class="jmc-komu__label">Co s&nbsp;reportem uděláte</p>
-            <div class="jmc-list">
-              <div>Jste v&nbsp;obraze: víte, která slova se právě rodí, která si lidé hledají a&nbsp;která už dohrála.</div>
-              <div>Před klientem máte po ruce argumenty, ne dojmy: verdikt s&nbsp;důvodem a&nbsp;čísla z&nbsp;vyhledávání.</div>
-              <div>Kreativa dostane mantinely i&nbsp;s&nbsp;vysvětlením: ze semaforu vyberete řádky, které se týkají značky.</div>
-              <div>Všechno smíte používat v&nbsp;práci pro klienty: v&nbsp;nabídce, v&nbsp;zadání pro kreativu i&nbsp;v&nbsp;hotových výstupech. Jak se s&nbsp;tím blýsknete, je na vás.</div>
-            </div>
+          <div class="jmc-list">
+            <div>Jste v&nbsp;obraze: víte, která slova se právě rodí, která si lidé hledají a&nbsp;která už dohrála.</div>
+            <div>Před klientem máte po ruce argumenty, ne dojmy: verdikt s&nbsp;důvodem a&nbsp;čísla z&nbsp;vyhledávání.</div>
+            <div>Kreativa dostane mantinely i&nbsp;s&nbsp;vysvětlením: ze semaforu vyberete řádky, které se týkají značky.</div>
+            <div>Všechno smíte používat v&nbsp;práci pro klienty: v&nbsp;nabídce, v&nbsp;zadání pro kreativu i&nbsp;v&nbsp;hotových výstupech. Jak se s&nbsp;tím blýsknete, je na vás.</div>
           </div>
-        </div>
-        <div class="jmc-komu__foot">
-          <p class="jmc-komu__label">Nejvíc vám dá</p>
-          <div class="jmc-chips"><span>Semafor pro texty</span><span>Tajný jazyk</span><span>Slovo kvartálu</span></div>
         </div>
       </div>
       <div class="jmc-komu__card">
@@ -648,19 +700,12 @@ body { background: var(--jmc-paper); color: var(--jmc-ink); }
         </div>
         <div class="jmc-komu__body">
           <p class="jmc-komu__quote">„Marketing chce v&nbsp;kampani použít nové slovo. Vedení se ptá, jestli si tím neuděláme ostudu.“</p>
-          <div>
-            <p class="jmc-komu__label">Co s&nbsp;reportem uděláte</p>
-            <div class="jmc-list">
-              <div>Když se na slově neshodnete v&nbsp;týmu nebo ho obhajujete před vedením, máte verdikt i&nbsp;s&nbsp;důvodem.</div>
-              <div>Kdo spravuje vaše profily, pozná i&nbsp;urážku, která tak na první pohled nevypadá: politickou nálepku, zlehčující zdrobnělinu nebo slang s&nbsp;druhým významem.</div>
-              <div>Víte, kterým slovům vaši zákazníci rozumějí a&nbsp;která si musí dohledávat.</div>
-              <div>Vymýšlíte název produktu, řady nebo akce? Uvidíte, jak čeština tvoří nápaditá nová slova, a&nbsp;zkusíte to stejnou cestou.</div>
-            </div>
+          <div class="jmc-list">
+            <div>Když se na slově neshodnete v&nbsp;týmu nebo ho obhajujete před vedením, máte verdikt i&nbsp;s&nbsp;důvodem.</div>
+            <div>Kdo spravuje vaše profily, pozná i&nbsp;urážku, která tak na první pohled nevypadá: politickou nálepku, zlehčující zdrobnělinu nebo slang s&nbsp;druhým významem.</div>
+            <div>Víte, kterým slovům vaši zákazníci rozumějí a&nbsp;která si musí dohledávat.</div>
+            <div>Vymýšlíte název produktu, řady nebo akce? Uvidíte, jak čeština tvoří nápaditá nová slova, a&nbsp;zkusíte to stejnou cestou.</div>
           </div>
-        </div>
-        <div class="jmc-komu__foot">
-          <p class="jmc-komu__label">Nejvíc vám dá</p>
-          <div class="jmc-chips"><span>Semafor pro texty</span><span>Co hledalo Česko</span><span>Čekvivalent</span></div>
         </div>
       </div>
       <div class="jmc-komu__card">
@@ -670,19 +715,12 @@ body { background: var(--jmc-paper); color: var(--jmc-ink); }
         </div>
         <div class="jmc-komu__body">
           <p class="jmc-komu__quote">„Jak to napsat, aby tomu rozuměli mladí a&nbsp;staršího čtenáře to nepopudilo?“</p>
-          <div>
-            <p class="jmc-komu__label">Co s&nbsp;reportem uděláte</p>
-            <div class="jmc-list">
-              <div>Uvidíte, jak stejné slovo zní čtenáři do třiceti a&nbsp;čtenáři nad čtyřicet.</div>
-              <div>Odborný termín a&nbsp;běžný čtenář: poznáte, kdy slovo nechat, kdy ho vysvětlit a&nbsp;kdy nahradit.</div>
-              <div>Slova z&nbsp;veřejné debaty: co znamenají a&nbsp;kdo jimi mluví.</div>
-              <div>Když mluvíte k&nbsp;mladým, víte, co z&nbsp;jejich slovníku unesete a&nbsp;s&nbsp;čím byste se jen ztrapnili.</div>
-            </div>
+          <div class="jmc-list">
+            <div>Uvidíte, jak stejné slovo zní čtenáři do třiceti a&nbsp;čtenáři nad čtyřicet.</div>
+            <div>Odborný termín a&nbsp;běžný čtenář: poznáte, kdy slovo nechat, kdy ho vysvětlit a&nbsp;kdy nahradit.</div>
+            <div>Slova z&nbsp;veřejné debaty: co znamenají a&nbsp;kdo jimi mluví.</div>
+            <div>Když mluvíte k&nbsp;mladým, víte, co z&nbsp;jejich slovníku unesete a&nbsp;s&nbsp;čím byste se jen ztrapnili.</div>
           </div>
-        </div>
-        <div class="jmc-komu__foot">
-          <p class="jmc-komu__label">Nejvíc vám dá</p>
-          <div class="jmc-chips"><span>Vzorec kvartálu</span><span>Semafor pro texty</span><span>Tajný jazyk</span></div>
         </div>
       </div>
       <div class="jmc-komu__card">
@@ -692,19 +730,12 @@ body { background: var(--jmc-paper); color: var(--jmc-ink); }
         </div>
         <div class="jmc-komu__body">
           <p class="jmc-komu__quote">„Klient si to slovo prostě přeje. Mně nesedí a&nbsp;nemám to čím doložit.“</p>
-          <div>
-            <p class="jmc-komu__label">Co s&nbsp;reportem uděláte</p>
-            <div class="jmc-list">
-              <div>Neopíráte se jen o&nbsp;vlastní dojem: máte verdikt s&nbsp;důvodem a&nbsp;čísla z&nbsp;vyhledávání.</div>
-              <div>Textovou verzi dáte své AI a&nbsp;ptáte se jí nad každou zakázkou zvlášť.</div>
-              <div>Tabulku slov si vyfiltrujete podle cílovky, oblasti nebo zabarvení.</div>
-              <div>Překládáte nebo titulkujete? Uvidíte, jak si s&nbsp;anglicismy poradili čtenáři slovníku i&nbsp;redakce.</div>
-            </div>
+          <div class="jmc-list">
+            <div>Neopíráte se jen o&nbsp;vlastní dojem: máte verdikt s&nbsp;důvodem a&nbsp;čísla z&nbsp;vyhledávání.</div>
+            <div>Textovou verzi dáte své AI a&nbsp;ptáte se jí nad každou zakázkou zvlášť.</div>
+            <div>Tabulku slov si vyfiltrujete podle cílovky, oblasti nebo zabarvení.</div>
+            <div>Překládáte nebo titulkujete? Uvidíte, jak si s&nbsp;anglicismy poradili čtenáři slovníku i&nbsp;redakce.</div>
           </div>
-        </div>
-        <div class="jmc-komu__foot">
-          <p class="jmc-komu__label">Nejvíc vám dá</p>
-          <div class="jmc-chips"><span>Tabulka slov</span><span>Text pro AI</span><span>Čekvivalent</span></div>
         </div>
       </div>
     </div>
@@ -747,9 +778,9 @@ body { background: var(--jmc-paper); color: var(--jmc-ink); }
       <p class="jmc-lead">Hlavní je kvartální vydání: co se v&nbsp;češtině za tři měsíce stalo a&nbsp;co s&nbsp;tím. Krátká měsíční vydání hlídají, aby vám mezitím nic neuteklo.</p>
     </div>
     <div class="jmc-kvartal">
-      <p class="jmc-kvartal__meta">Čtyřikrát ročně · leden, duben, červenec, říjen · přes dvacet stran</p>
+      <p class="jmc-kvartal__meta">Čtyřikrát ročně · leden, duben, červenec, říjen · zhruba 20 stran</p>
       <h3>Kvartální vydání</h3>
-      <p>Osm rubrik do hloubky a&nbsp;k&nbsp;nim jedno až dvě témata navíc. Sazené jako časopis, ne jako tabulka: čte se od první strany do poslední, a&nbsp;když spěcháte, stačí semafor.</p>
+      <p>Osm stálých rubrik a&nbsp;k&nbsp;nim jedno až dvě témata, která se mění podle toho, co se v&nbsp;češtině zrovna děje. Čte se jako časopis. A&nbsp;když nemáte čas, stačí semafor: hned víte, která slova použít a&nbsp;kterým se vyhnout.</p>
     </div>
     <h3 class="jmc-rubriky__title">Osm rubrik kvartálního vydání</h3>
     <div class="jmc-rubriky">
@@ -858,7 +889,7 @@ body { background: var(--jmc-paper); color: var(--jmc-ink); }
           <div><b>Textová verze.</b> Pro vaši AI.</div>
         </div>
       </div>
-      <form class="jmc-form" id="jmc-form" action="#" method="post">
+      <form class="jmc-form" id="jmc-form" action="mailto:jsem@martinkavka.cz" method="post">
         <div class="jmc-field">
           <label for="jmc-jmeno">Jméno a&nbsp;příjmení</label>
           <input type="text" id="jmc-jmeno" name="jmeno" autocomplete="name" required>
@@ -880,11 +911,12 @@ body { background: var(--jmc-paper); color: var(--jmc-ink); }
           </select>
         </div>
         <label class="jmc-check" for="jmc-souhlas">
-          <input type="checkbox" id="jmc-souhlas" name="souhlas" required>
-          <span>Pošlete mi ukázkové vydání a&nbsp;potom nejvýš jeden e-mail měsíčně o&nbsp;reportu. Odhlásit se můžu kdykoli.</span>
+          <input type="checkbox" id="jmc-souhlas" name="souhlas">
+          <span>Můžete mi občas napsat o&nbsp;reportu, nejvýš jednou měsíčně.</span>
         </label>
         <button type="submit" class="button" data-jmc-event="odber_ukazka">Poslat ukázkové vydání</button>
-        <p class="jmc-form__fine">Otevře se e-mail s&nbsp;předvyplněnou žádostí. Stačí ho odeslat a&nbsp;ukázkové vydání vám pošlu.</p>
+        <p class="jmc-form__fine">Otevře se e-mail s&nbsp;vyplněnou žádostí. Stačí ho odeslat a&nbsp;ukázkové vydání vám pošlu.</p>
+        <p class="jmc-zadost__adresa">Nic se neotevřelo? Napište mi na <a href="mailto:jsem@martinkavka.cz?subject=Pros%C3%ADm%20o%20uk%C3%A1zkov%C3%A9%20vyd%C3%A1n%C3%AD%20%E2%80%93%20Jak%20mluv%C3%AD%20%C4%8Cesko">jsem@martinkavka.cz</a>, stačí jedna věta.</p>
       </form>
     </div>
   </div>
@@ -894,7 +926,7 @@ body { background: var(--jmc-paper); color: var(--jmc-ink); }
   <div class="container">
     <div class="jmc-section__head">
       <h2>Kolik report stojí</h2>
-      <p class="jmc-lead">Roční předplatné stojí tolik co dvě jednotlivá vydání a&nbsp;má jich dvanáct.</p>
+      <p class="jmc-lead">Jedno kvartální vydání stojí 14&nbsp;900 Kč. Za dvojnásobek máte celý rok: dvanáct vydání, z&nbsp;toho čtyři kvartální a&nbsp;osm měsíčních.</p>
     </div>
     <div class="jmc-cenik">
       <div class="jmc-plan">
@@ -912,14 +944,14 @@ body { background: var(--jmc-paper); color: var(--jmc-ink); }
         <a class="button" href="mailto:jsem@martinkavka.cz?subject=Objedn%C3%A1vka%3A%20Jak%20mluv%C3%AD%20%C4%8Cesko%20%E2%80%93%20jedno%20vyd%C3%A1n%C3%AD&amp;body=Dobr%C3%BD%20den%2C%0A%0Aobjedn%C3%A1v%C3%A1m%20jedno%20kvart%C3%A1ln%C3%AD%20vyd%C3%A1n%C3%AD%20reportu%20Jak%20mluv%C3%AD%20%C4%8Cesko%20%2814%20900%20K%C4%8D%20bez%20DPH%29.%0A%0AKter%C3%A9%20vyd%C3%A1n%C3%AD%3A%20Firma%20nebo%20jm%C3%A9no%3A%20%0AI%C4%8CO%3A%20%0AFaktura%C4%8Dn%C3%AD%20adresa%3A%20%0AE-mail%2C%20kam%20maj%C3%AD%20vyd%C3%A1n%C3%AD%20chodit%3A%20%0APozn%C3%A1mka%3A%20%0A" data-jmc-event="objednat_vydani">Objednat vydání</a>
       </div>
       <div class="jmc-plan jmc-plan--top">
-        <span class="jmc-plan__tag">Rok za cenu dvou vydání</span>
+        <span class="jmc-plan__tag">Nejvýhodnější</span>
         <div>
           <h3>Předplatné</h3>
           <p class="jmc-plan__for">Pro vlastní komunikaci i&nbsp;pro práci s&nbsp;klienty</p>
         </div>
-        <div class="jmc-plan__price">29&nbsp;900 Kč <small>/ rok</small><span class="jmc-plan__vat">bez DPH, s&nbsp;DPH 36&nbsp;179 Kč. Vychází na necelých 2&nbsp;500 Kč za vydání.</span></div>
+        <div class="jmc-plan__price">29&nbsp;900 Kč <small>/ rok</small><span class="jmc-plan__vat">bez DPH, s&nbsp;DPH 36&nbsp;179 Kč</span></div>
         <div class="jmc-plan__list">
-          <div>4&nbsp;kvartální a&nbsp;8 měsíčních vydání</div>
+          <div>12 vydání za cenu dvou: 4&nbsp;kvartální a&nbsp;8 měsíčních. Jedno vydání tak vychází na necelých 2&nbsp;500 Kč místo 14&nbsp;900 Kč</div>
           <div>Ke každému tabulka slov a&nbsp;textová verze pro AI</div>
           <div>Užití pro vlastní komunikaci i&nbsp;pro klienty, bez omezení počtu čtenářů</div>
           <div>Příručka <i>Vymyslete si vlastní slovo</i>: deset vzorců, podle kterých Češi tvoří nová slova, s&nbsp;příklady ze slovníku</div>
@@ -958,25 +990,18 @@ body { background: var(--jmc-paper); color: var(--jmc-ink); }
       <h2>Vydání, která už vyšla</h2>
       <p class="jmc-lead">Každé kvartální vydání se dá koupit i&nbsp;jednotlivě. Vyberte si to, které vás zajímá.</p>
     </div>
-    <div class="jmc-archiv">
-      <div class="jmc-vydani jmc-vydani--chysta">
-        <p class="jmc-vydani__kdy"><b>Číslo 1</b>vyjde v&nbsp;lednu 2027</p>
-        <div class="jmc-vydani__co">
-          <p><b>První placené kvartální vydání</b></p>
-          <p>S&nbsp;předplatným ho dostanete hned, jak vyjde.</p>
-        </div>
-        <div><a class="jmc-link" href="#cenik">Předplatné</a></div>
-      </div>
-      <div class="jmc-vydani">
-        <p class="jmc-vydani__kdy"><b>Ukázkové vydání</b>podzim 2026</p>
-        <div class="jmc-vydani__co">
-          <p><b>Slovo kvartálu: partnerstvo</b></p>
-          <p>Stovky slov s&nbsp;verdiktem, jestli je unese text značky: která použít bez rizika, která jen pro svou cílovku a&nbsp;kterým se vyhnout. Proč do kampaně pro mladé už nepatří <i>six seven</i> a&nbsp;proč si dát pozor na <i>ofko</i>. Jak mluvit ke gen Z&nbsp;a&nbsp;k&nbsp;fanouškům, aby vás neprokoukli po první větě. A&nbsp;šest cest k&nbsp;českému názvu místo dalšího anglicismu.</p>
-        </div>
-        <div>
-          <a class="button" href="#ukazka" data-jmc-event="cta_ukazka_archiv">Poslat zdarma</a>
-        </div>
-      </div>
+    <div class="jmc-arch">
+<div class="jmc-arch__hlavni">
+  <img src="assets/obalka-ukazkove-vydani.jpg" width="720" height="1019" loading="lazy" alt="Obálka: Ukázkové vydání reportu Jak mluví Česko">
+  <div class="jmc-arch__text">
+    <p class="jmc-arch__stitek">Zatím vyšlo</p>
+    <h3>Ukázkové vydání <span>· podzim 2026</span></h3>
+    <p class="jmc-arch__slovo">Slovo kvartálu: <i>partnerstvo</i></p>
+    <p>Stovky slov s&nbsp;verdiktem, jestli je unese text značky: která použít bez rizika, která jen pro svou cílovku a&nbsp;kterým se vyhnout. Proč do kampaně pro mladé už nepatří <i>six seven</i> a&nbsp;proč si dát pozor na <i>ofko</i>. Jak mluvit ke gen&nbsp;Z a&nbsp;k&nbsp;fanouškům, aby vás neprokoukli po první větě. A&nbsp;šest cest k&nbsp;českému názvu místo dalšího anglicismu.</p>
+    <div class="jmc-arch__cta"><a class="button" href="#ukazka" data-jmc-event="cta_ukazka_archiv">Poslat zdarma</a></div>
+    <p class="jmc-arch__dalsi">Další: Číslo 1 vyjde v lednu 2027. S předplatným ho dostanete hned, jak vyjde.</p>
+  </div>
+</div>
     </div>
   </div>
 </section>
@@ -1007,7 +1032,8 @@ body { background: var(--jmc-paper); color: var(--jmc-ink); }
     <div class="jmc-section__head">
       <h2>Na co se ptáte před objednávkou</h2>
     </div>
-    <div class="jmc-faq">
+    <div class="jmc-faq-wrap">
+      <div class="jmc-faq">
       <details>
         <summary>Slovník je zdarma. Proč platit za report?</summary>
         <p>Slovník vám řekne, co slovo znamená. Report říká, co se s&nbsp;jazykem právě děje a&nbsp;co s&nbsp;tím: která ze stovek nových hesel měsíčně stojí za pozornost, co roste a&nbsp;co usíná, a&nbsp;hlavně jestli slovo unese váš text. Projít je, vybrat a&nbsp;posoudit je ta práce, kterou kupujete.</p>
@@ -1041,6 +1067,11 @@ body { background: var(--jmc-paper); color: var(--jmc-ink); }
         <summary>Jak se platí?</summary>
         <p>Na fakturu, ceny jsou bez DPH. Předplatné běží 12 měsíců od prvního vydání, které dostanete. Měsíc před koncem se ozvu a&nbsp;domluvíme se, jestli pokračujete. Nic se neprodlužuje samo.</p>
       </details>
+      </div>
+      <aside class="jmc-faq-aside">
+        <p><b>Nenašli jste odpověď?</b></p>
+        <p>Napište mi na <a href="mailto:jsem@martinkavka.cz">jsem@martinkavka.cz</a>. Odpovídám sám.</p>
+      </aside>
     </div>
   </div>
 </section>
@@ -1049,10 +1080,10 @@ body { background: var(--jmc-paper); color: var(--jmc-ink); }
   <div class="container">
     <div class="jmc-section__head">
       <h2>Nejdřív si ho přečtěte, pak se rozhodněte</h2>
-      <p class="jmc-lead">Ukázkové vydání je celé a&nbsp;zdarma. Když vám sedne, rok předplatného stojí tolik co dvě jednotlivá vydání.</p>
+      <p class="jmc-lead">Ukázkové vydání je celé a&nbsp;zdarma. Když vám sedne, celý rok předplatného, tedy dvanáct vydání, stojí 29&nbsp;900 Kč. Jen dvakrát tolik co jedno jednotlivé vydání.</p>
     </div>
     <div class="jmc-cta">
-      <a class="button" href="#ukazka" data-jmc-event="cta_ukazka_zaver">Poslat ukázkové vydání zdarma</a>
+      <a class="button" href="#ukazka" data-jmc-event="cta_ukazka_zaver">Ukázkové vydání zdarma</a>
       <a class="jmc-link" href="#cenik">Podívat se na ceník</a>
     </div>
   </div>
@@ -1061,7 +1092,7 @@ body { background: var(--jmc-paper); color: var(--jmc-ink); }
 </div>
 	</div>
 <div class="jmc jmc-sticky" id="jmc-sticky">
-  <a class="button" href="#ukazka" data-jmc-event="cta_ukazka_sticky">Poslat ukázkové vydání zdarma</a>
+  <a class="button" href="#ukazka" data-jmc-event="cta_ukazka_sticky">Ukázkové vydání zdarma</a>
 </div>
 <footer class="footer">
     <div class="container">
@@ -1108,14 +1139,14 @@ var ef_string = {"ajax_url":"https:\/\/cestina20.cz\/wp-admin\/admin-ajax.php","
     var el = e.target.closest('[data-jmc-event]');
     if (el && el.type !== 'submit') mer(el.getAttribute('data-jmc-event'));
   });
-  // Formulář: dočasně otevře předvyplněný e-mail (než ho nahradí embed z Kitu).
+  // Formulář nic neukládá: otevře e-mail s vyplněnými údaji (bez JS jde přes action="mailto:").
   var form = document.getElementById('jmc-form');
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     var f = form.elements;
     var telo = 'Dobrý den,\n\nprosím o ukázkové vydání reportu Jak mluví Česko.\n\nJméno: ' + f.jmeno.value +
       '\nE-mail: ' + f.email.value + (f.kde.value ? '\nKde s jazykem pracuju: ' + f.kde.value : '') +
-      '\n\nSouhlasím, že mi potom pošlete nejvýš jeden e-mail měsíčně o reportu.\n';
+      (f.souhlas.checked ? '\n\nMůžete mi občas napsat o reportu, nejvýš jednou měsíčně.' : '') + '\n';
     mer('odber_ukazka');
     window.location.href = 'mailto:jsem@martinkavka.cz?subject=' +
       encodeURIComponent('Prosím o ukázkové vydání – Jak mluví Česko') + '&body=' + encodeURIComponent(telo);
