@@ -129,6 +129,16 @@
  }
 ]
 </script>
+<script>
+  (function (d) {
+    var config = { kitId: 'wla4qad', scriptTimeout: 3000, async: true },
+      h = d.documentElement, t = setTimeout(function () { h.className = h.className.replace(/\bwf-loading\b/g, "") + " wf-inactive"; }, config.scriptTimeout),
+      tk = d.createElement("script"), f = false, s = d.getElementsByTagName("script")[0], a;
+    h.className += " wf-loading"; tk.src = 'https://use.typekit.net/' + config.kitId + '.js'; tk.async = true;
+    tk.onload = tk.onreadystatechange = function () { a = this.readyState; if (f || a && a != "complete" && a != "loaded") return; f = true; clearTimeout(t); try { Typekit.load(config) } catch (e) {} };
+    s.parentNode.insertBefore(tk, s)
+  })(document);
+</script>
 <link rel="stylesheet" href="https://cestina20.cz/wp-content/themes/cestina20/css/style.100.min.css?ver=145" type="text/css">
 <link rel="icon" type="image/png" sizes="32x32" href="https://cestina20.cz/wp-content/themes/cestina20/images/favicon/favicon-32x32.png">
 <style>
@@ -433,6 +443,26 @@ body { background: var(--jmc-paper); color: var(--jmc-ink); }
   }
 @media (prefers-reduced-motion: reduce) {
   .jmc-sticky { transition: none; }
+}
+
+/* ===== Společné měřítko písma podstránek Čeština 2.0 (29. 11. 2026) =====
+   Stejné na reportu, kvízu i přednáškách: hlavní nadpis 44 px, nadpis sekce 28 px, podnadpis 20 px, text 16–17 px. */
+.jmc .jmc-hero__name { font-size: 2.75rem; }
+.jmc h2 { font-size: 1.75rem; }
+.jmc h3, .jmc .jmc-komu__head h3, .jmc .jmc-kvartal h3, .jmc .jmc-arch__text h3, .jmc h3.jmc-rubriky__title, .jmc h3.jmc-sem__title, .jmc .jmc-autor h3 { font-size: 1.25rem; }
+/* běžný text jako na kvízu a přednáškách: 16 px, řádkování blízko šablony (1,375 až 1,55) */
+.jmc { font-size: 1rem; line-height: 1.5; }
+.jmc .jmc-lead { font-size: 1.0625rem; line-height: 1.5; }
+.jmc .jmc-hero__sub { font-size: 1.25rem; line-height: 1.3; }
+.jmc .jmc-hero__text, .jmc .jmc-kvartal p { font-size: 1rem; }
+.jmc .jmc-komu__quote { font-size: 1.0625rem; }
+.jmc-faq summary { font-size: 1.0625rem; padding-block: 16px; }
+/* pruh s autoritou se nesmí vylít z kontejneru: položky se smějí zalomit */
+.jmc-proof__grid { grid-template-columns: repeat(3, minmax(0, auto)); font-size: .9rem; gap: 8px 24px; }
+.jmc-proof__grid span { white-space: normal; }
+@media (max-width: 600px) {
+  .jmc .jmc-hero__name { font-size: 2rem; }
+  .jmc h2 { font-size: 1.5rem; }
 }
 </style>
 </head>
