@@ -84,7 +84,7 @@ To match the look of a standard cestina20.cz subpage, include these elements in 
 4. **Hero or page content** — for landing pages, a full-width hero sits directly after the nav bar. Use a lighter blue (e.g. `#2d4ea8`) for the hero so it contrasts with the darker header (`#223276`). Background images use a semi-transparent dark overlay via CSS gradient (`rgba(26,38,96,0.72)`) to keep white text readable.
 5. **`<footer class="footer">`**
 
-**Menu „Více" (demo):** Pravá část navigace má na stránkách `prednasky/` i `prazsky-literarni-kviz/` rozbalovací položku `Více` (Pražský literární kvíz / Přednášky pro školy / Kniha Hacknutá čeština / TV seriál Hacknutá čeština) — je to **demo** cílové podoby menu pro programátora. Ostrý web cestina20.cz stále běží na starém „Kniha a TV pořad"; reálná změna menu se dělá ve WordPressu (Vzhled → Menu). Dvě nové položky vedou zatím na `#`, u bloku je v HTML komentář.
+**Menu „Více“:** Pravá část navigace živého webu má rozbalovací položku `Více` (Report Jak mluví Česko / Přednášky pro školy / Pražský literární kvíz / Kniha Hacknutá čeština / TV pořad Hacknutá čeština), stav k 29. 11. 2026. Menu se mění ve WordPressu (Vzhled → Menu); podstránky `report/`, `prednasky/` a `prazsky-literarni-kviz/` mají jeho statickou kopii, takže **po změně menu ve WordPressu je potřeba upravit ji na všech třech** (u reportu ve vzoru v privátním repu `cestina20-interni`, `report/vzor/podstranka.html`, a stránku přegenerovat).
 
 Load these scripts before `</body>` for navigation (hamburger menu, dropdowns, live search) to work:
 ```html
