@@ -460,6 +460,8 @@ body { background: var(--jmc-paper); color: var(--jmc-ink); }
 /* pruh s autoritou se nesmí vylít z kontejneru: položky se smějí zalomit */
 .jmc-proof__grid { grid-template-columns: repeat(3, minmax(0, auto)); font-size: .9rem; gap: 8px 24px; }
 .jmc-proof__grid span { white-space: normal; }
+/* barvy jako na kvízu a přednáškách: běžný text neutrální #161616 jako šablona webu (nadpisy zůstávají navy) */
+:root { --jmc-ink: #161616; }
 @media (max-width: 600px) {
   .jmc .jmc-hero__name { font-size: 2rem; }
   .jmc h2 { font-size: 1.5rem; }
