@@ -117,7 +117,7 @@
         }
 
         .plk-overview__label {
-            color: #555;
+            color: #5b6280;
             width: 45%;
         }
 
@@ -214,7 +214,7 @@
 
         .plk-mockup-caption {
             font-size: 0.85em;
-            color: #888;
+            color: #5b6280;
             margin-top: 12px;
             font-style: italic;
         }
@@ -233,7 +233,7 @@
         }
 
         .plk-video-feature__intro {
-            color: #555;
+            color: #5b6280;
             margin: 0 auto 28px;
             max-width: 520px;
             font-size: 0.97em;
@@ -338,7 +338,7 @@
 
         .plk-inline-cta__note {
             font-size: 0.82em;
-            color: #888;
+            color: #5b6280;
             margin: 8px 0 0;
         }
 
@@ -413,14 +413,14 @@
         .plk-sample__question small {
             font-weight: 400;
             font-size: 0.78em;
-            color: #666;
+            color: #5b6280;
             display: block;
             margin-top: 6px;
         }
 
         .plk-sample__hint {
             font-size: 0.88em;
-            color: #888;
+            color: #5b6280;
             margin-bottom: 0;
             font-style: italic;
         }
@@ -444,7 +444,7 @@
         .plk-faq dd {
             margin: 4px 0 0 0;
             padding: 0;
-            color: #444;
+            color: #161616;
         }
 
         /* Ceník */
@@ -486,7 +486,7 @@
         .plk-badge {
             display: inline-block;
             background: #f5c518;
-            color: #333;
+            color: #161616;
             font-size: 0.72em;
             font-weight: 700;
             border-radius: 3px;
@@ -499,7 +499,7 @@
 
         .plk-note {
             font-size: 0.85em;
-            color: #888;
+            color: #5b6280;
             margin-top: 6px;
             font-style: italic;
         }
@@ -571,7 +571,7 @@
 
         .plk-comparison__name {
             font-size: 0.82em;
-            color: #666;
+            color: #5b6280;
             margin-bottom: 6px;
         }
 
@@ -587,7 +587,7 @@
 
         .plk-comparison__unit {
             font-size: 0.78em;
-            color: #888;
+            color: #5b6280;
             display: block;
             margin-top: 2px;
             font-weight: 400;
@@ -596,7 +596,7 @@
         .plk-comparison__note {
             margin: 14px 0 0;
             font-size: 0.88em;
-            color: #888;
+            color: #5b6280;
         }
 
         .plk-comparison__bonus {
@@ -637,14 +637,14 @@
 
         .plk-callout__title {
             font-weight: 700;
-            color: #1a5c1a;
+            color: #223276;
             margin: 0 0 4px;
             font-size: 1.05em;
         }
 
         .plk-callout__text {
             margin: 0;
-            color: #333;
+            color: #161616;
             font-size: 0.95em;
             line-height: 1.5;
         }
@@ -687,9 +687,27 @@
         #content p, #content li, #content dd, #content td { line-height: 1.5; }
         .plk-hero__subtitle { font-size: 1.25rem; line-height: 1.4; }
         .plk-faq dt { font-size: 1.0625rem; }
+        /* barvy jako v reportu: nadpisy navy, text #161616, jedna šedá #5b6280 pro doplňkový text */
+        #content { color: #161616; }
+        #content h2, #content h3 { color: #223276; }
         @media (max-width: 600px) {
             .plk-hero__title { font-size: 2rem; }
             #content h2 { font-size: 1.5rem; }
+        }
+    
+        /* ===== Úpravy art directora (29. 11. 2026): pruh s autory, přehled v dlaždicích, bez emoji ===== */
+        .plk-proof { background: #fff; border-bottom: 1px solid #e3e3e3; }
+        .plk-proof__grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 36px; padding: 14px 0; font-weight: 600; color: #223276; font-size: .95rem; }
+        .plk-proof__grid span { position: relative; padding-left: 16px; }
+        .plk-proof__grid span::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: #ffd233; }
+        .plk-fakta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #e3e6ef; border: 1px solid #e3e6ef; border-radius: 6px; overflow: hidden; }
+        .plk-fakta div { background: #fff; padding: 16px 18px; display: grid; gap: 2px; }
+        .plk-fakta span { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: #5b6280; }
+        .plk-fakta b { font-size: 1.15rem; color: #223276; }
+        .plk-comparison__card { padding-top: 22px !important; }
+        @media (max-width: 640px) {
+            .plk-fakta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .plk-proof__grid { justify-content: flex-start; flex-direction: column; }
         }
     </style>
 </head>
@@ -852,6 +870,12 @@
     </div>
 </div>
 
+<div class="plk-proof"><div class="container"><div class="plk-proof__grid">
+    <span>Připravili Martin Kavka a&nbsp;Roman Věžník z&nbsp;Češtiny 2.0</span>
+    <span>Bez rezervace, hrajete, kdy se vám hodí</span>
+    <span>Od 33&nbsp;Kč na studenta</span>
+</div></div></div>
+
 <div class="container">
     <div id="content" class="content">
         <div id="content__inner" class="content__inner" style="padding-right: 0;">
@@ -860,34 +884,7 @@
                 <!-- Rychlý přehled -->
                 <section class="plk-section">
                     <h2>Rychlý přehled</h2>
-                    <table class="plk-overview">
-                        <tbody>
-                            <tr>
-                                <td class="plk-overview__label"><span class="plk-overview__icon">&#127979;</span> Obtížnost</td>
-                                <td class="plk-overview__value">Studenti SŠ</td>
-                            </tr>
-                            <tr>
-                                <td class="plk-overview__label"><span class="plk-overview__icon">&#128205;</span> Začátek</td>
-                                <td class="plk-overview__value">Staroměstské náměstí</td>
-                            </tr>
-                            <tr>
-                                <td class="plk-overview__label"><span class="plk-overview__icon">&#127963;</span> Konec</td>
-                                <td class="plk-overview__value">Pražský hrad</td>
-                            </tr>
-                            <tr>
-                                <td class="plk-overview__label"><span class="plk-overview__icon">&#128336;</span> Délka trasy</td>
-                                <td class="plk-overview__value">6&nbsp;km / 3&nbsp;hodiny</td>
-                            </tr>
-                            <tr>
-                                <td class="plk-overview__label"><span class="plk-overview__icon">&#9997;&#65039;</span> Zastávky</td>
-                                <td class="plk-overview__value">20&nbsp;úloh</td>
-                            </tr>
-                            <tr>
-                                <td class="plk-overview__label"><span class="plk-overview__icon">&#128176;</span> Cena</td>
-                                <td class="plk-overview__value">od 33&nbsp;Kč / student</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                    <div class="plk-fakta"><div><span>Obtížnost</span><b>Studenti SŠ</b></div><div><span>Začátek</span><b>Staroměstské náměstí</b></div><div><span>Konec</span><b>Pražský hrad</b></div><div><span>Délka trasy</span><b>6&nbsp;km / 3&nbsp;hodiny</b></div><div><span>Zastávky</span><b>20&nbsp;úloh</b></div><div><span>Cena</span><b>od 33&nbsp;Kč / student</b></div></div>
                 </section>
 
                 <!-- Ukázka hry – video mockup -->
@@ -902,6 +899,20 @@
                                 </video>
                             </div>
                         </div>
+                    </div>
+                </section>
+
+                <!-- Ochutnávka hned za ukázkou hry (29. 11. 2026) -->
+                <section class="plk-section">
+                    <h2>Ochutnávka z kvízu</h2>
+                    <div class="plk-sample">
+                        <p class="plk-sample__intro">Zastavení č. 1 – Staroměstské náměstí</p>
+                        <p>Na tomto místě proběhla 21. června 1621 hromadná poprava 27 vůdců stavovského povstání. Během zastavení si přečtete úryvek z dobového textu a poslechnete, jak popravy probíhaly. Pak přijde otázka:</p>
+                        <blockquote class="plk-sample__question">
+                            Jak se jmenoval kat, který roku 1621 na tomto místě popravil 27 českých pánů?<br>
+                            <small>Nápověda: Stačí napsat jeho příjmení. A bacha na pravopis!</small>
+                        </blockquote>
+                        <p class="plk-sample__hint">Takhle vypadá každá ze 20 zastávek – kontext, příběh a úkol, který vyřešíte přímo na místě.</p>
                     </div>
                 </section>
 
@@ -961,44 +972,10 @@
                 </div>
 
                 <!-- Ukázka otázky -->
-                <section class="plk-section">
-                    <h2>Ochutnávka z kvízu</h2>
-                    <div class="plk-sample">
-                        <p class="plk-sample__intro">Zastavení č. 1 – Staroměstské náměstí</p>
-                        <p>Na tomto místě proběhla 21. června 1621 hromadná poprava 27 vůdců stavovského povstání. Během zastavení si přečtete úryvek z dobového textu a poslechnete, jak popravy probíhaly. Pak přijde otázka:</p>
-                        <blockquote class="plk-sample__question">
-                            Jak se jmenoval kat, který roku 1621 na tomto místě popravil 27 českých pánů?<br>
-                            <small>Nápověda: Stačí napsat jeho příjmení. A bacha na pravopis!</small>
-                        </blockquote>
-                        <p class="plk-sample__hint">Takhle vypadá každá ze 20 zastávek – kontext, příběh a úkol, který vyřešíte přímo na místě.</p>
-                    </div>
-                </section>
+                
 
                 <!-- FAQ -->
-                <section class="plk-section">
-                    <h2>Časté otázky</h2>
-                    <dl class="plk-faq">
-                        <dt>Dá se kvíz přerušit?</dt>
-                        <dd>Ne, po spuštění běží čas. Máte ale <strong>celý den – 12&nbsp;hodin</strong>. Klidně se zastavte na oběd, projděte si město vlastním tempem a&nbsp;užijte výlet bez spěchu. Stihnete to v&nbsp;pohodě.</dd>
-
-                        <dt>Potřebují studenti internet?</dt>
-                        <dd>Jen při načítání úkolů. Hra běží v&nbsp;prohlížeči a&nbsp;dat spotřebuje minimum.</dd>
-
-                        <dt>Kolik lidí může být v&nbsp;jednom týmu?</dt>
-                        <dd>Klidně celá třída, ale všichni plní stejný úkol najednou. Chcete víc zábavy? Rozdělte třídu do menších týmů, ať si zasoutěží.</dd>
-
-                        <dt>Co když prší?</dt>
-                        <dd>Pražský literární kvíz je venkovní aktivita. Zvládnete ji i za deště, ale záleží na vás.</dd>
-
-                        <dt>Kdy můžeme vyrazit?</dt>
-                        <dd>Kdykoliv. Kvíz funguje celý rok, v&nbsp;jakýkoliv měsíc a&nbsp;kdykoliv během dne – ráno, dopoledne, odpoledne i&nbsp;večer. Nejsou tam vstupenky, otevírací doby ani jiné omezení, která by výlet zkomplikovala. Zaplatíte, otevřete v&nbsp;mobilu a&nbsp;jdete.</dd>
-
-                        <dt>Dostanu výsledky všech týmů?</dt>
-                        <dd>Ne. Berte to hlavně jako hru, ne jako zkoušku.</dd>
-                    </dl>
-                </section>
-
-                <!-- Ceník pro více týmů -->
+                <!-- Ceník a objednávka před častými otázkami (29. 11. 2026) -->
                 <section class="plk-section">
                     <h2>Ceník pro více týmů</h2>
                     <div class="plk-table-wrap">
@@ -1079,23 +1056,19 @@
                         <h3>Kolik stojí jiné aktivity v&nbsp;Praze?</h3>
                         <div class="plk-comparison__cards">
                             <div class="plk-comparison__card">
-                                <span class="plk-comparison__icon">🏛️</span>
                                 <div class="plk-comparison__name">Průvodce Prahou</div>
                                 <div class="plk-comparison__price">3–5&nbsp;000&nbsp;Kč <span class="plk-comparison__unit">za skupinu</span></div>
                             </div>
                             <div class="plk-comparison__card">
-                                <span class="plk-comparison__icon">🎨</span>
                                 <div class="plk-comparison__name">Muzeum / galerie</div>
                                 <div class="plk-comparison__price">60–330&nbsp;Kč <span class="plk-comparison__unit">/ student</span></div>
                             </div>
                             <div class="plk-comparison__card">
-                                <span class="plk-comparison__icon">✈️</span>
                                 <div class="plk-comparison__name">Exkurze na letišti</div>
                                 <div class="plk-comparison__price">od 130&nbsp;Kč <span class="plk-comparison__unit">/ student</span></div>
                             </div>
                             <div class="plk-comparison__card plk-comparison__card--plk">
                                 <span class="plk-comparison__card-badge">Nejlepší volba</span>
-                                <span class="plk-comparison__icon">📚</span>
                                 <div class="plk-comparison__name">Pražský literární kvíz</div>
                                 <div class="plk-comparison__price">od 33&nbsp;Kč <span class="plk-comparison__unit">/ student</span></div>
                             </div>
@@ -1129,6 +1102,32 @@
                         </script>
                     </div>
                 </section>
+
+                <section class="plk-section">
+                    <h2>Časté otázky</h2>
+                    <dl class="plk-faq">
+                        <dt>Dá se kvíz přerušit?</dt>
+                        <dd>Ne, po spuštění běží čas. Máte ale <strong>celý den – 12&nbsp;hodin</strong>. Klidně se zastavte na oběd, projděte si město vlastním tempem a&nbsp;užijte výlet bez spěchu. Stihnete to v&nbsp;pohodě.</dd>
+
+                        <dt>Potřebují studenti internet?</dt>
+                        <dd>Jen při načítání úkolů. Hra běží v&nbsp;prohlížeči a&nbsp;dat spotřebuje minimum.</dd>
+
+                        <dt>Kolik lidí může být v&nbsp;jednom týmu?</dt>
+                        <dd>Klidně celá třída, ale všichni plní stejný úkol najednou. Chcete víc zábavy? Rozdělte třídu do menších týmů, ať si zasoutěží.</dd>
+
+                        <dt>Co když prší?</dt>
+                        <dd>Pražský literární kvíz je venkovní aktivita. Zvládnete ji i za deště, ale záleží na vás.</dd>
+
+                        <dt>Kdy můžeme vyrazit?</dt>
+                        <dd>Kdykoliv. Kvíz funguje celý rok, v&nbsp;jakýkoliv měsíc a&nbsp;kdykoliv během dne – ráno, dopoledne, odpoledne i&nbsp;večer. Nejsou tam vstupenky, otevírací doby ani jiné omezení, která by výlet zkomplikovala. Zaplatíte, otevřete v&nbsp;mobilu a&nbsp;jdete.</dd>
+
+                        <dt>Dostanu výsledky všech týmů?</dt>
+                        <dd>Ne. Berte to hlavně jako hru, ne jako zkoušku.</dd>
+                    </dl>
+                </section>
+
+                <!-- Ceník pro více týmů -->
+                
 
                 <!-- Kdo za tím stojí -->
                 <section class="plk-section">

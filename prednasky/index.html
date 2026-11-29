@@ -180,14 +180,14 @@
         .pred-calc__vat {
             display: block;
             font-size: 0.78em;
-            color: #888;
+            color: #5b6280;
             font-weight: 400;
             margin-top: 2px;
         }
 
         .pred-calc__vat--total {
             font-size: 0.85em;
-            color: #555;
+            color: #5b6280;
             margin-top: 4px;
         }
 
@@ -216,11 +216,11 @@
         .pred-email-fallback {
             margin: 10px 0 0;
             font-size: 0.85em;
-            color: #888;
+            color: #5b6280;
         }
 
         .pred-email-fallback a {
-            color: #555;
+            color: #5b6280;
             text-decoration: underline;
         }
 
@@ -237,7 +237,7 @@
 
         .pred-calc__label {
             font-size: 0.92em;
-            color: #555;
+            color: #5b6280;
             display: flex;
             justify-content: space-between;
             align-items: baseline;
@@ -261,7 +261,7 @@
             border-radius: 8px;
             border: 1px solid #d1d5db;
             background: #fff;
-            color: #555;
+            color: #5b6280;
             font-size: 18px;
             line-height: 1;
             padding: 0;
@@ -298,7 +298,7 @@
 
         .pred-calc__hint {
             font-size: 0.83em;
-            color: #888;
+            color: #5b6280;
             margin-top: 4px;
         }
 
@@ -314,7 +314,7 @@
             justify-content: space-between;
             padding: 4px 0;
             font-size: 0.97em;
-            color: #333;
+            color: #161616;
         }
 
         .pred-calc__line--total {
@@ -334,7 +334,7 @@
             text-align: center;
             margin-top: 14px;
             font-size: 0.95em;
-            color: #555;
+            color: #5b6280;
         }
 
         .pred-calc__per-student strong {
@@ -367,14 +367,14 @@
 
         .pred-callout__title {
             font-weight: 700;
-            color: #1a5c1a;
+            color: #223276;
             margin: 0 0 4px;
             font-size: 1.05em;
         }
 
         .pred-callout__text {
             margin: 0;
-            color: #333;
+            color: #161616;
             font-size: 0.95em;
             line-height: 1.5;
         }
@@ -384,7 +384,7 @@
             border-color: #f0d68a;
         }
 
-        .pred-callout--note .pred-callout__title { color: #8a6500; }
+        .pred-callout--note .pred-callout__title { color: #223276; }
 
         /* FAQ */
         .pred-faq {
@@ -409,7 +409,7 @@
 
         .pred-faq__a {
             margin: 0;
-            color: #444;
+            color: #161616;
             font-size: 0.95em;
             line-height: 1.55;
         }
@@ -521,10 +521,23 @@
         #content p, #content li, #content dd, #content td { line-height: 1.5; }
         .pred-hero__subtitle { font-size: 1.25rem; line-height: 1.4; }
         .pred-faq__q { font-size: 1.0625rem; }
+        /* barvy jako v reportu: nadpisy navy, text #161616, jedna šedá #5b6280 pro doplňkový text */
+        #content { color: #161616; }
+        #content h2, #content h3 { color: #223276; }
+        #content .pred-cta-panel h2, #content .pred-cta-panel h3 { color: #fff; }
         @media (max-width: 600px) {
             .pred-hero__title { font-size: 2rem; }
             #content h2 { font-size: 1.5rem; }
         }
+    
+        /* ===== Úpravy art directora (29. 11. 2026): bez emoji, průběh vedle sebe, jedno upozornění, fotka na střed ===== */
+        .pred-audience__item { background: #fff !important; border: 1px solid #e3e6ef !important; border-top: 3px solid #223276 !important; padding: 16px 14px !important; }
+        .pred-audience__name { font-size: 1rem !important; }
+        .pred-topics { display: grid !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; }
+        .pred-topics li { margin: 0 !important; border-left: 0 !important; border-top: 3px solid #319f39 !important; background: #f4f6fa !important; }
+        .pred-callout, .pred-callout--note { background: #f4f6fa !important; border: 0 !important; border-left: 4px solid #223276 !important; }
+        .pred-bio__photo img { object-position: 71% 30% !important; }
+        @media (max-width: 640px) { .pred-topics { grid-auto-flow: row; } }
     </style>
     <!-- Písmo Myriad z Adobe Fonts, stejný kit jako živý web a kvíz (29. 11. 2026) -->
 <script>
@@ -710,19 +723,15 @@
                     <p>Mluvím o&nbsp;češtině s&nbsp;žáky, studenty i&nbsp;dospělými. Přednášku přizpůsobuju publiku – jiný tón volím pro 2.&nbsp;stupeň základní školy, jiný pro maturitní ročník, jiný pro veřejnost v&nbsp;knihovně.</p>
                     <div class="pred-audience">
                         <div class="pred-audience__item">
-                            <span class="pred-audience__icon">&#128218;</span>
                             <div class="pred-audience__name">Základní školy<br>(2. stupeň)</div>
                         </div>
                         <div class="pred-audience__item">
-                            <span class="pred-audience__icon">&#127979;</span>
                             <div class="pred-audience__name">Střední školy<br>a&nbsp;gymnázia</div>
                         </div>
                         <div class="pred-audience__item">
-                            <span class="pred-audience__icon">&#128214;</span>
                             <div class="pred-audience__name">Knihovny</div>
                         </div>
                         <div class="pred-audience__item">
-                            <span class="pred-audience__icon">&#127914;</span>
                             <div class="pred-audience__name">Kulturní centra,<br>spolky</div>
                         </div>
                     </div>
@@ -782,10 +791,9 @@
                         </tbody>
                     </table>
 
-                    <p style="margin-top: 12px; font-size: 0.92em; color: #666;">Jsem plátce DPH, proto k&nbsp;základní ceně připočítávám DPH ve výši 21&nbsp;%.</p>
+                    <p style="margin-top: 12px; font-size: 0.92em; color: #5b6280;">Jsem plátce DPH, proto k&nbsp;základní ceně připočítávám DPH ve výši 21&nbsp;%.</p>
 
                     <div class="pred-callout">
-                        <span class="pred-callout__icon">&#128205;</span>
                         <div>
                             <p class="pred-callout__title">Cestovné z&nbsp;Prahy</p>
                             <p class="pred-callout__text">Po&nbsp;Praze zdarma. Při výjezdu mimo Prahu účtuju 5&nbsp;Kč za&nbsp;každý ujetý kilometr (tam i&nbsp;zpět). Příklad: škola 50&nbsp;km od&nbsp;Prahy = 100&nbsp;km&nbsp;×&nbsp;5&nbsp;Kč = 500&nbsp;Kč.</p>
@@ -793,7 +801,6 @@
                     </div>
 
                     <div class="pred-callout pred-callout--note">
-                        <span class="pred-callout__icon">&#9888;&#65039;</span>
                         <div>
                             <p class="pred-callout__title">Maximálně 30&nbsp;žáků na třídu</p>
                             <p class="pred-callout__text">Cenu počítám podle počtu tříd. Takže i&nbsp;když dvě třídy spojíte do jedné velké skupiny, pořád to beru jako dvě přednášky – 9&nbsp;000&nbsp;Kč.</p>
