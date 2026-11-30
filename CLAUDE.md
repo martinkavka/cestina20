@@ -131,6 +131,8 @@ git push
 ```
 Pages update automatically within 1–2 minutes.
 
+GitHub Pages je jen náhled. Živé podstránky běží na Apache hostingu mimo GitHub a nahrávají se ručně: kvíz na `kviz.cestina20.cz`, přednášky na `prednasky.cestina20.cz`, report na `report.cestina20.cz`. **Push sám nic živého nezmění.**
+
 **Pozor: tahle repa je veřejná.** Všechno, co se pushne na `main`, je veřejně čitelné na GitHubu — i to, co `_config.yml` vyloučí z Jekyll buildu (`_config.yml` řeší jen publikaci na github.io, ne browsovatelnost repa). Cokoli interního (prezentace, rozpracované drafty, byznys strategie, klientská data) **nepatří do tohohle repa vůbec** — jde do privátního `cestina20-interni`. Před chystáním nové věci se vždy zeptej Martina, jestli je public nebo private.
 
 ## Header padding
@@ -141,7 +143,9 @@ Do NOT override `.header` padding globally — the theme manages header padding 
 
 - Contact email: `info@hados.cz`
 - Created by Martin Kavka and Roman Věžník (Čeština 2.0)
+- **Živá stránka běží na `kviz.cestina20.cz`** (Apache hosting jako cestina20.cz, mimo GitHub Pages). Push do `main` ji **neaktualizuje** – `prazsky-literarni-kviz/index.html` nahrává Martin ručně. Po nahrání ověř na živé URL (`curl` s cache-busting parametrem, `last-modified`).
 - All purchases go through a **Benosaurus iframe** pointing at `https://benosaurus.cz/objednavka/plk1-8d005281?embed=1&teamy=1&studenti=30`. The iframe renders the full order form directly inline (no modal): konfigurátor (slider týmů, počet studentů, ceny, teploměr zábavnosti), fakturační údaje, a podle počtu týmů buď „Zaplatit kartou" + sekundární „Chci fakturu místo toho" pro 1 tým, nebo „Odeslat objednávku" (faktura, ARES autofill IČO) pro 2+ týmů. There is **no separate `.plk-cta` Stripe button on the page** — the iframe is the only purchase entry point.
+- **Všechna tlačítka „Koupit kvíz"** (hero, inline pod mapou, sticky na mobilu) jsou kotvy `href="#objednavka"` na wrapper iframu (`.plk-config#objednavka`), ne externí odkazy. Starý Aharta Stripe odkaz (`go.aharta.com/api.stripe.php…`) se nepoužívá – do 30. 11. 2026 v nich omylem zůstal. Formulář zvládá i víc týmů (faktura), takže copy nemá posílat „Více týmů? Napište na e-mail".
 - Pricing: degressive per-team pricing (990 Kč for 1 team down to 310 Kč/team for 10 teams); key messaging uses "od 33 Kč / student" as the anchor price (example: 30 students → 5 teams → 1 950 Kč → 65 Kč/student)
 - Time limit: 12 hours (full day) — emphasize that there is no rush
 - Route: Staroměstské náměstí → Pražský hrad, 6 km, 20 stops, ~3 hours walking; route is recommended, not mandatory
