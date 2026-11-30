@@ -514,8 +514,10 @@
             color: #223276;
             font-size: 1.05em;
         }
+        html { scroll-behavior: smooth; }
         .plk-config {
             margin-top: 28px;
+            scroll-margin-top: 16px;
         }
 
         .plk-config__iframe {
@@ -863,8 +865,7 @@
         <h1 class="plk-hero__title">Pražský literární kvíz</h1>
         <p class="plk-hero__subtitle">Vaše třída prochází Prahou a odpovídá na otázky k české literatuře.<br>Nemusíte nic připravovat. Stačí jen přijít.</p>
         <a class="button"
-           href="https://go.aharta.com/api.stripe.php?mode=game_activation&amp;c=gE6I8RIGWM&amp;g=2"
-           target="_blank" rel="noopener">
+           href="#objednavka">
             Koupit kvíz
         </a>
         <p class="plk-hero__price">od 33&nbsp;Kč / student</p>
@@ -968,7 +969,7 @@
 
                 <!-- Inline CTA -->
                 <div class="plk-inline-cta">
-                    <a class="button" href="https://go.aharta.com/api.stripe.php?mode=game_activation&amp;c=gE6I8RIGWM&amp;g=2" target="_blank" rel="noopener">Koupit kvíz</a>
+                    <a class="button" href="#objednavka">Koupit kvíz</a>
                     <p class="plk-inline-cta__note">od 33&nbsp;Kč / student · Více týmů? Napište na <a href="mailto:info@hados.cz">info@hados.cz</a></p>
                 </div>
 
@@ -1079,7 +1080,7 @@
                     </div>
 
                     <!-- Konfigurátor + objednávka (Benosaurus iframe – sjednocený flow Stripe pro 1 tým, faktura pro 2+) -->
-                    <div class="plk-config">
+                    <div class="plk-config" id="objednavka">
                         <iframe
                             class="plk-config__iframe"
                             src="https://benosaurus.cz/objednavka/plk1-8d005281?embed=1&teamy=1&studenti=30"
@@ -1151,7 +1152,7 @@
 
 <!-- Sticky CTA – jen mobil -->
 <div class="plk-sticky-cta">
-    <a class="button" href="https://go.aharta.com/api.stripe.php?mode=game_activation&amp;c=gE6I8RIGWM&amp;g=2" target="_blank" rel="noopener">Koupit kvíz · od 33&nbsp;Kč / student</a>
+    <a class="button" href="#objednavka">Koupit kvíz · od 33&nbsp;Kč / student</a>
 </div>
 
 <script type="text/javascript">
