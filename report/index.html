@@ -946,7 +946,7 @@ body { background: var(--jmc-paper); color: var(--jmc-ink); }
         </div>
         <label class="jmc-check" for="jmc-souhlas">
           <input type="checkbox" id="jmc-souhlas" name="souhlas">
-          <span>Můžete mi občas napsat o&nbsp;reportu, nejvýš jednou měsíčně.</span>
+          <span>Chci vědět o&nbsp;nových vydáních reportu. Nejvýš jeden e-mail měsíčně, odhlásit se můžu kdykoli.</span>
         </label>
         <button type="submit" class="button" data-jmc-event="odber_ukazka">Poslat ukázkové vydání</button>
         <p class="jmc-form__fine">Otevře se e-mail s&nbsp;vyplněnou žádostí. Stačí ho odeslat a&nbsp;ukázkové vydání vám pošlu.</p>
@@ -1181,7 +1181,7 @@ var ef_string = {"ajax_url":"https:\/\/cestina20.cz\/wp-admin\/admin-ajax.php","
     var f = form.elements;
     var telo = 'Dobrý den,\n\nprosím o ukázkové vydání reportu Jak mluví Česko.\n\nJméno: ' + f.jmeno.value +
       '\nE-mail: ' + f.email.value + (f.kde.value ? '\nKde s jazykem pracuju: ' + f.kde.value : '') +
-      (f.souhlas.checked ? '\n\nMůžete mi občas napsat o reportu, nejvýš jednou měsíčně.' : '') + '\n';
+      (f.souhlas.checked ? '\n\nChci vědět o nových vydáních reportu. Nejvýš jeden e-mail měsíčně, odhlásit se můžu kdykoli.' : '') + '\n';
     mer('odber_ukazka');
     window.location.href = 'mailto:jsem@martinkavka.cz?subject=' +
       encodeURIComponent('Prosím o ukázkové vydání – Jak mluví Česko') + '&body=' + encodeURIComponent(telo);
