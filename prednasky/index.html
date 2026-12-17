@@ -176,21 +176,6 @@
             font-weight: 600;
         }
 
-        .pred-pricing__vat,
-        .pred-calc__vat {
-            display: block;
-            font-size: 0.78em;
-            color: #5b6280;
-            font-weight: 400;
-            margin-top: 2px;
-        }
-
-        .pred-calc__vat--total {
-            font-size: 0.85em;
-            color: #5b6280;
-            margin-top: 4px;
-        }
-
         .pred-pricing__highlight td {
             background: #eef6ee !important;
             font-weight: 600;
@@ -765,34 +750,34 @@
                             <tr>
                                 <th>Počet tříd v&nbsp;jednom dni</th>
                                 <th>Cena za třídu</th>
-                                <th>Celkem bez DPH</th>
+                                <th>Celkem</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
                                 <td>1 třída</td>
-                                <td><span class="pred-pricing__per">5&nbsp;000&nbsp;Kč</span><span class="pred-pricing__vat">6&nbsp;050&nbsp;Kč s&nbsp;DPH</span></td>
-                                <td>5&nbsp;000&nbsp;Kč<span class="pred-pricing__vat">6&nbsp;050&nbsp;Kč s&nbsp;DPH</span></td>
+                                <td><span class="pred-pricing__per">5&nbsp;000&nbsp;Kč</span></td>
+                                <td>5&nbsp;000&nbsp;Kč</td>
                             </tr>
                             <tr>
                                 <td>2 třídy</td>
-                                <td><span class="pred-pricing__per">4&nbsp;500&nbsp;Kč</span><span class="pred-pricing__vat">5&nbsp;445&nbsp;Kč s&nbsp;DPH</span></td>
-                                <td>9&nbsp;000&nbsp;Kč<span class="pred-pricing__vat">10&nbsp;890&nbsp;Kč s&nbsp;DPH</span></td>
+                                <td><span class="pred-pricing__per">4&nbsp;500&nbsp;Kč</span></td>
+                                <td>9&nbsp;000&nbsp;Kč</td>
                             </tr>
                             <tr>
                                 <td>3 třídy</td>
-                                <td><span class="pred-pricing__per">4&nbsp;000&nbsp;Kč</span><span class="pred-pricing__vat">4&nbsp;840&nbsp;Kč s&nbsp;DPH</span></td>
-                                <td>12&nbsp;000&nbsp;Kč<span class="pred-pricing__vat">14&nbsp;520&nbsp;Kč s&nbsp;DPH</span></td>
+                                <td><span class="pred-pricing__per">4&nbsp;000&nbsp;Kč</span></td>
+                                <td>12&nbsp;000&nbsp;Kč</td>
                             </tr>
                             <tr class="pred-pricing__highlight">
                                 <td>4 třídy</td>
-                                <td><span class="pred-pricing__per">3&nbsp;500&nbsp;Kč</span><span class="pred-pricing__vat">4&nbsp;235&nbsp;Kč s&nbsp;DPH</span></td>
-                                <td>14&nbsp;000&nbsp;Kč<span class="pred-pricing__vat">16&nbsp;940&nbsp;Kč s&nbsp;DPH</span></td>
+                                <td><span class="pred-pricing__per">3&nbsp;500&nbsp;Kč</span></td>
+                                <td>14&nbsp;000&nbsp;Kč</td>
                             </tr>
                         </tbody>
                     </table>
 
-                    <p style="margin-top: 12px; font-size: 0.92em; color: #5b6280;">Jsem plátce DPH, proto k&nbsp;základní ceně připočítávám DPH ve výši 21&nbsp;%.</p>
+                    <p style="margin-top: 12px; font-size: 0.92em; color: #5b6280;">Nejsem plátce DPH, ceny jsou konečné.</p>
 
                     <div class="pred-callout">
                         <div>
@@ -842,10 +827,9 @@
                                 <span class="pred-calc__line-value" id="pred-travel-out">– zadejte vzdálenost</span>
                             </div>
                             <div class="pred-calc__line pred-calc__line--total">
-                                <span>Celkem bez DPH</span>
+                                <span>Celkem</span>
                                 <span class="pred-calc__line-value" id="pred-total-out">5&nbsp;000&nbsp;Kč <small style="font-weight:400;font-size:0.75em;color:#888;">(bez cestovného)</small></span>
                             </div>
-                            <div class="pred-calc__vat pred-calc__vat--total" id="pred-vat-out">6&nbsp;050&nbsp;Kč s&nbsp;DPH</div>
                         </div>
 
                         <p class="pred-calc__per-student">To je <strong id="pred-per-student-out">200&nbsp;Kč</strong> na žáka.</p>
@@ -961,7 +945,6 @@ var ef_string = {"ajax_url":"https:\/\/cestina20.cz\/wp-admin\/admin-ajax.php","
 
         var perClassPrice = { 1: 5000, 2: 4500, 3: 4000, 4: 3500 };
         var KM_RATE = 5; /* Kč za km, násobí se 2× tam i zpět */
-        var VAT_RATE = 0.21;
         var EMAIL = 'jsem@martinkavka.cz';
 
         function fmt(kc) {
@@ -1001,18 +984,16 @@ var ef_string = {"ajax_url":"https:\/\/cestina20.cz\/wp-admin\/admin-ajax.php","
                 : fmt(base) + ' <small style="font-weight:400;font-size:0.75em;color:#888;">(bez cestovného)</small>';
             document.getElementById('pred-per-student-out').textContent = distanceFilled ? fmt(perStudent) : '–';
             var displayedTotal = distanceFilled ? total : base;
-            var vatTotal = Math.round(displayedTotal * (1 + VAT_RATE));
-            document.getElementById('pred-vat-out').textContent = fmt(vatTotal) + ' s\u00a0DPH';
 
-            updateMailto(classes, students, totalStudents, distanceFilled ? distance : null, displayedTotal, vatTotal);
+            updateMailto(classes, students, totalStudents, distanceFilled ? distance : null, displayedTotal);
         }
 
-        function updateMailto(classes, students, totalStudents, distance, total, vatTotal) {
+        function updateMailto(classes, students, totalStudents, distance, total) {
             var subject = 'Objednávka přednášky o češtině';
             var distanceLine = distance === null
                 ? 'Vzdálenost z Prahy: nezadáno (cestovné dořešíme e-mailem)'
                 : 'Vzdálenost z Prahy: ' + distance + ' km';
-            var totalStr = total.toLocaleString('cs-CZ') + ' Kč bez DPH (' + vatTotal.toLocaleString('cs-CZ') + ' Kč s DPH)';
+            var totalStr = total.toLocaleString('cs-CZ') + ' Kč';
             var priceLine = distance === null
                 ? 'Předběžná cena (bez cestovného): ' + totalStr
                 : 'Předběžná cena: ' + totalStr;
