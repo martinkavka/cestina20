@@ -191,7 +191,7 @@ Landing page pro objednávání **interaktivních přednášek o češtině** pr
 
 ### Cenový model
 
-Ceny jsou **bez DPH**; u každé hodnoty v tabulce i v kalkulačce je menším šedým písmem i cena s DPH (21 %). Přednášky fakturuje Martin Kavka osobně jako plátce DPH (faktura na školu, splatnost 14 dní).
+Ceny jsou **konečné**. Přednášky fakturuje Martin Kavka osobně, od 18. 12. 2026 jako neplátce DPH (faktura na školu, splatnost 14 dní).
 
 - **1 třída v jednom dni:** 5 000 Kč / třída → 5 000 Kč
 - **2 třídy:** 4 500 Kč / třída → 9 000 Kč
@@ -217,7 +217,6 @@ Ceny jsou **bez DPH**; u každé hodnoty v tabulce i v kalkulačce je menším �
 
 - Tři inputy: počet tříd (slider 1–**4** + plus/minus tlačítka), žáků na třídu (number, default 25, max 30), vzdálenost z Prahy (number, **default prázdný**, placeholder *„např. 35 km"*).
 - Když je vzdálenost prázdná: breakdown ukazuje *„Cestovné: – zadejte vzdálenost"*, celkem *„(bez cestovného)"*, na žáka *„–"*; mailto se přizpůsobí.
-- Pod „Celkem bez DPH" je menším šedým písmem cena s DPH (`VAT_RATE = 0.21`).
 - CTA tlačítko **„Objednat"** otevře předvyplněný `mailto:` (subject *„Objednávka přednášky o češtině"*, body se shrnutím z kalkulačky + prázdná pole Škola / Fakturační adresa / IČO / Kontaktní osoba / Termín / Téma). Pod tlačítkem je vysvětlivka, co se po kliknutí stane – ne „napište mi" fallback.
 - **`box-sizing: border-box`** patří na `<input type=number>` i na full-width tlačítka – téma dává border-box jen `type=text/email/...`, takže bez něj pole/tlačítka přetékají vpravo.
 
